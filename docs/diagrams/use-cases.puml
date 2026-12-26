@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Επισκέπτης" as Guest
+actor "Εγγεγραμμένος\nχρήστης" as User
+actor "Χρονοπρογραμματιστής" as Timer
+actor "ΔΕΔΔΗΕ" as Deddie
+actor "Google Auth" as Google
+actor "FCM" as FCM
+
+User --|> Guest
+
+rectangle PowerAlert {
+  usecase "UC1 Προβολή χάρτη νομών" as UC1
+  usecase "UC2 Προβολή διακοπών νομού" as UC2
+  usecase "UC3 Εγγραφή / Σύνδεση" as UC3
+  usecase "UC4 Προβολή προφίλ" as UC4
+  usecase "UC5 Αποσύνδεση" as UC5
+  usecase "UC6 Διαχείριση περιοχών\nενδιαφέροντος" as UC6
+  usecase "UC7 Ενεργοποίηση /\nαπενεργοποίηση ειδοποιήσεων" as UC7
+  usecase "UC8 Προβολή διακοπών\nτων περιοχών μου" as UC8
+  usecase "UC9 Προβολή λεπτομερειών\nδιακοπής" as UC9
+  usecase "UC10 Ανάκτηση διακοπών" as UC10
+  usecase "UC11 Αντιστοίχιση με περιοχές" as UC11
+  usecase "UC12 Αποστολή ειδοποίησης" as UC12
+}
+
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+User --> UC9
+
+UC9 .> UC2 : <<extend>>
+UC9 .> UC8 : <<extend>>
+UC6 .> UC11 : <<include>>
+UC10 .> UC11 : <<include>>
+UC12 .> UC11 : <<extend>>
+
+Timer --> UC10
+UC10 --> Deddie
+UC3 --> Google
+UC12 --> FCM
+@enduml
